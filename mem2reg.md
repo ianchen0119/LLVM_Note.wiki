@@ -40,3 +40,4 @@ x1 := y2
 ## Reference
 - [LLVM-Clang-Study-Notes](https://llvm-clang-study-notes.readthedocs.io/en/latest/ssa/Mem2Reg.html)
 - [靜態單賦值形式](https://zh.wikipedia.org/wiki/%E9%9D%99%E6%80%81%E5%8D%95%E8%B5%8B%E5%80%BC%E5%BD%A2%E5%BC%8F)
+- [COSCUP 2016 Day1 R0 0 LLVM框架,由淺入淺](https://www.youtube.com/watch?v=7og5pjTq0kI)
