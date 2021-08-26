@@ -17,6 +17,53 @@ TableGen 為 llvm 專案中一個重要的模組，它能幫助開發者更快�
 
 我們觀察專案內的第五個 Patch - [0005-RISCV-Add-basic-RISCV-InstrFormats-InstrInfo-Registe.patch](https://github.com/lowRISC/riscv-llvm/blob/master/0005-RISCV-Add-basic-RISCV-InstrFormats-InstrInfo-Registe.patch) 來看可以發現它針對了以下部分進行擴充:
 - `+++ b/lib/Target/RISCV/RISCV.td`
+參考 sifive 的 [riscv-llvm](https://github.com/sifive/riscv-llvm/blob/dev/llvm/lib/Target/RISCV/RISCV.td) 可以得知，RISCV.td 主要彙整了其他的子目標檔案，像是:
+1. Registers, [calling conventions](https://zh.wikipedia.org/wiki/%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A), instruction descriptions.
+2. Named operands for CSR instructions.
+3. RISC-V processors supported.
+4. Define the RISC-V target.
+```
+def RISCVInstrInfo : InstrInfo {
+  let guessInstructionProperties = 0;
+}
+
+def RISCVAsmParser : AsmParser {
+  let ShouldEmitMatchRegisterAltName = 1;
+  let AllowDuplicateRegisterNames = 1;
+}
+
+def RISCVAsmWriter : AsmWriter {
+  int PassSubtarget = 1;
+}
+
+def RISCV : Target {
+  let InstructionSet = RISCVInstrInfo;
+  let AssemblyParsers = [RISCVAsmParser];
+  let AssemblyWriters = [RISCVAsmWriter];
+  let AllowRegisterRenaming = 1;
+}
+```
+5. RISC-V subtarget features and instruction predicates.
+```
+def FeatureStdExtM
+    : SubtargetFeature<"m", "HasStdExtM", "true",
+                       "'M' (Integer Multiplication and Division)">;
+def HasStdExtM : Predicate<"Subtarget->hasStdExtM()">,
+                           AssemblerPredicate<"FeatureStdExtM">;
+
+def FeatureStdExtA
+    : SubtargetFeature<"a", "HasStdExtA", "true",
+                       "'A' (Atomic Instructions)">;
+def HasStdExtA : Predicate<"Subtarget->hasStdExtA()">,
+                           AssemblerPredicate<"FeatureStdExtA">;
+
+def FeatureStdExtF
+    : SubtargetFeature<"f", "HasStdExtF", "true",
+                       "'F' (Single-Precision Floating-Point)">;
+def HasStdExtF : Predicate<"Subtarget->hasStdExtF()">,
+                           AssemblerPredicate<"FeatureStdExtF">;
+// ...
+```
 - `+++ b/lib/Target/RISCV/RISCVInstrFormats.td`
 定義了各個 Type 的指令格式:
 ```
