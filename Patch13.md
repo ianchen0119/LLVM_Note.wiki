@@ -31,3 +31,15 @@ Calling convention 定義函式呼叫前後的行為，包含了:
 至於什麼是 Target Lowering，主要就是將對於 Target 平台來說非法的指令轉換成合法的指令，像是:
 - 如果 Target 不支援乘法，我們必須使用其他方式將乘法指令轉為相容於 Target 的指令 (Shift 等操作)
 - 如果 Target 只支援 32 bits，而指令卻帶有 64 bits 的型別，我們也須將其進行轉換
+
+```cpp
+/* llvm/lib/CodeGen/TargetLoweringBase.cpp */
+  /// Indicate that the specified operation does not work with the specified
+  /// type and indicate what to do about it. Note that VT may refer to either
+  /// the type of a result or that of an operand of Op.
+  void setOperationAction(unsigned Op, MVT VT,
+                          LegalizeAction Action) {
+    assert(Op < array_lengthof(OpActions[0]) && "Table isn't big enough!");
+    OpActions[(unsigned)VT.SimpleTy][Op] = Action;
+  }
+```
