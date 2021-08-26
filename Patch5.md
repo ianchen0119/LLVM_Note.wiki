@@ -163,6 +163,24 @@ let RegAltNameIndices = [ABIRegAltName] in {
 }
 ```
 
+## TableGen 基本操作
+### print register
+```
+llvm-tblgen RISCV.td -print-enums -class=Register
+```
+該命令要求 llvm-tblgen 處理 RISCV 架構下的 td 檔案，並印出其中所有暫存器類別中 enum 值的列表信息。
+
+### print instruction
+```
+llvm-tblgen RISCV.td -print-enums -class=Instruction
+```
+該命令要求 llvm-tblgen 處理 RISCV 架構下的 td 檔案，並印出其中所有指令類別中 enum 值的列表信息。
+
+### Help
+```sh
+llvm-tblgen -help
+```
+
 ## Reference
 
 - [有关于 TableGen 的简单介绍](https://zhuanlan.zhihu.com/p/141265959)
