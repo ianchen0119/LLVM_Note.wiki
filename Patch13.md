@@ -20,4 +20,14 @@ Calling convention 定義函式呼叫前後的行為，包含了:
 ### Directed Acyclic  (DAG)
 ![](https://i.imgur.com/8aP6gpM.png)
 
+- 探訪 IR Node 並轉為像是上圖的 DAG Node。
 - 有向無環圖
+
+![](https://i.imgur.com/f2OCRXt.png)
+
+## Target Lowering
+
+將 IR 轉為 DAG 後，llvm 會接著進行 Target Lowering。
+至於什麼是 Target Lowering，主要就是將對於 Target 平台來說非法的指令轉換成合法的指令，像是:
+- 如果 Target 不支援乘法，我們必須使用其他方式將乘法指令轉為相容於 Target 的指令 (Shift 等操作)
+- 如果 Target 只支援 32 bits，而指令卻帶有 64 bits 的型別，我們也須將其進行轉換
