@@ -166,3 +166,5 @@ let RegAltNameIndices = [ABIRegAltName] in {
 ## Reference
 
 - [有关于 TableGen 的简单介绍](https://zhuanlan.zhihu.com/p/141265959)
+- [sifive 的 riscv-llvm 專案](https://github.com/sifive/riscv-llvm/blob/dev/llvm/lib/Target/RISCV/RISCV.td)
+- [30 個 patch 教你學會 LLVM 編譯器後端移植：以 RISC-V 為例](https://coscup.org/2018/programs/llvm-risc-v/)
