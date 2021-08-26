@@ -4,6 +4,7 @@
 - [LLVM Programmer’s Manual](https://llvm.org/docs/ProgrammersManual.html)
 - [llvm basic porting for risc v](https://www.slideshare.net/ssusera6674e/llvm-basic-porting-for-risc-v)
 - [LLVM 總是打開你的心：從電玩模擬器看編譯器應用實例](https://www.slideshare.net/jserv/nes-llvm)
+- [COSCUP 2016 - LLVM 框架、由淺入淺](https://www.slideshare.net/hydai/coscup2016-llvm)
 
 ## Basic
 
