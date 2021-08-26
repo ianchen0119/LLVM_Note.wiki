@@ -1,7 +1,9 @@
 Welcome to the LLVM_Note wiki!
 
-## 常用連結
+## 相關資訊
 - [LLVM Programmer’s Manual](https://llvm.org/docs/ProgrammersManual.html)
+- [llvm basic porting for risc v](https://www.slideshare.net/ssusera6674e/llvm-basic-porting-for-risc-v)
+- [LLVM 總是打開你的心：從電玩模擬器看編譯器應用實例](https://www.slideshare.net/jserv/nes-llvm)
 
 ## Basic
 
