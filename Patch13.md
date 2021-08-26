@@ -13,5 +13,11 @@ Calling convention 定義函式呼叫前後的行為，包含了:
 - 以 Return Address 為例，當函式 A 呼叫 函式 B 時，函式 A 會將當前的 Return Address 存到 Stack，所以 `ra` 是 **Caller Save**。
 - 反之，Stack pointer 會等到 PC 跳到函式 B 後，才更動 `sp` 的位置 (函式 A 的 Stack 位置會存入 Stack 當中)，並且等函式 B 處理完成後，將函式 A 的 Stack 起始點 POP 到 `sp` 上，所以 `sp` 是屬於 **Callee Save**。
 
-## DAG
+## CodeGen Support
+
+![](https://i.imgur.com/xzO5Yms.png)
+
+### Directed Acyclic  (DAG)
+![](https://i.imgur.com/8aP6gpM.png)
+
 - 有向無環圖
