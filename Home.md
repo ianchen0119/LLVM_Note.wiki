@@ -1,4 +1,4 @@
-Welcome to the LLVM_Note wiki!
+筆者先前在研究 RISC-V 架構時參考了很多 Jim 前輩的[文章](https://tclin914.github.io/3ad6268d/)，網站中有提到他預計會撰寫 **30 個 patch 教你學會 LLVM 編譯器後端移植：以 RISC-V為例**一文，後來才發現該主題已經在 2018 年的 COSCUP [議程](https://coscup.org/2018/programs/llvm-risc-v/)中討論過了。為此，我會以該議程為基礎學習 LLVM 的相關知識並寫成筆記，希望對大家有幫助。
 
 ## 相關資訊
 - [LLVM Programmer’s Manual](https://llvm.org/docs/ProgrammersManual.html)
