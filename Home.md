@@ -8,6 +8,7 @@ Welcome to the LLVM_Note wiki!
 ## Basic
 
 - [LLVM 介紹](https://github.com/ianchen0119/LLVM_Note/wiki/LLVM-INTRO)
+- [使用 LLVM 編譯可執行檔](./LLVM_HelloWorld)
 
 ## Back-end
 研究 llvm for RISC-V platform 的 Patch 來了解開發者是如何讓 llvm 專案支援 RISC-V 的後端。
