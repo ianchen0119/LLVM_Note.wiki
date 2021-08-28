@@ -43,3 +43,30 @@ Calling convention 定義函式呼叫前後的行為，包含了:
     OpActions[(unsigned)VT.SimpleTy][Op] = Action;
   }
 ```
+
+### Legalize Actions
+- Legal
+使 Target 支援該運算。
+```cpp
+setOperationAction(ISD::ADD, MVT::i32, Legal);
+```
+- Promote
+將較小的型別提升成較大的型別。
+```cpp
+setOperationAction(ISD::ADD, MVT::i8, Promote);
+AddPromotedToType(ISD::ADD, MVT::i8, MVT::i32);
+```
+- Expand
+嘗試將不支援的操作以其他操作代替，若不支援則替換成 Library Call。
+```cpp
+setOperationAction(ISD::MUL, MVT::i32, Expand);
+```
+- LibCall
+轉為 Library Call。
+- Custom
+使用 LowerOperation hook 進行轉換。
+```cpp
+setOperationAction(ISD::GlobalAddress, i32, Custom);
+```
+
+### 實例分析
