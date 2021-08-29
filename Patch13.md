@@ -75,7 +75,7 @@ setOperationAction(ISD::GlobalAddress, i32, Custom);
 RISCVTargetLowering::RISCVTargetLowering(const TargetMachine &TM,
                                          const RISCVSubtarget &STI)
     : TargetLowering(TM), Subtarget(STI) {
-
+  // MVT = Machine Value Type, see more detail on https://llvm.org/doxygen/MachineValueType_8h_source.html
   MVT XLenVT = Subtarget.getXLenVT();
 
   // Set up the register classes.
